@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Services – Valvula Energy Technical Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: {
+        border: "hsl(220 15% 85%)", input: "hsl(220 15% 90%)", ring: "hsl(220 70% 15%)",
+        background: "hsl(220 15% 97%)", foreground: "hsl(220 20% 15%)",
+        primary: { DEFAULT: "hsl(220 70% 15%)", foreground: "hsl(0 0% 100%)", light: "hsl(220 60% 25%)" },
+        secondary: { DEFAULT: "hsl(220 15% 92%)", foreground: "hsl(220 70% 15%)" },
+        muted: { DEFAULT: "hsl(220 15% 90%)", foreground: "hsl(220 15% 45%)" },
+        accent: { DEFAULT: "hsl(355 85% 50%)", foreground: "hsl(0 0% 100%)", hover: "hsl(355 85% 45%)" },
+        card: { DEFAULT: "hsl(0 0% 100%)", foreground: "hsl(220 20% 15%)" },
+      },
+      borderRadius: { lg: "0.5rem", md: "0.375rem", sm: "0.25rem" },
+    }},
+  };
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .bg-gradient-overlay { background-image: linear-gradient(90deg, hsl(220 70% 15% / 0.95) 0%, hsl(220 60% 25% / 0.8) 100%); }
+  html { scroll-behavior: smooth; }
+  @keyframes fade-in-up { 0% { opacity:0; transform: translateY(20px); } 100% { opacity:1; transform: translateY(0); } }
+  @keyframes fade-in { 0% { opacity:0; } 100% { opacity:1; } }
+  .animate-fade-in-up { animation: fade-in-up 0.7s ease-out forwards; }
+  .animate-fade-in { animation: fade-in 0.6s ease-out forwards; opacity:0; }
+</style>
+</head>
+<body class="min-h-screen bg-background text-foreground">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border shadow-sm">
+  <div class="container mx-auto px-4">
+    <div class="flex justify-between items-center h-20">
+      <a href="/" class="flex items-center space-x-3">
+        <div class="flex items-center">
+          <img src="images/logo.png" alt="Valvula Energy Technical Services" class="w-12 h-12" onerror="this.style.display='none'" />
+          <div class="ml-3 leading-tight"><div class="font-bold text-lg text-primary leading-none">Valvula Energy</div><div class="text-xs font-semibold text-foreground mt-0.5">Technical Services</div></div>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center space-x-1">
+        <a href="/" class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 text-foreground hover:bg-secondary hover:text-primary">Home</a>
+        <a href="about" class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 text-foreground hover:bg-secondary hover:text-primary">About</a>
+        <a href="services" class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 bg-primary text-primary-foreground">Services</a>
+        <a href="projects" class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 text-foreground hover:bg-secondary hover:text-primary">Projects</a>
+        <a href="quality-safety" class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 text-foreground hover:bg-secondary hover:text-primary">Quality &amp; Safety</a>
+        <a href="careers" class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 text-foreground hover:bg-secondary hover:text-primary">Careers</a>
+        <a href="contact" class="ml-4 inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground hover:bg-accent-hover px-4 py-2 rounded-md text-sm font-medium transition-all duration-300">Get In Touch</a>
+      </div>
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-md hover:bg-secondary transition-colors" aria-label="Toggle menu">
+        <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg id="icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden pb-4">
+      <div class="flex flex-col space-y-2">
+        <a href="/" class="px-4 py-3 rounded-md text-sm font-medium transition-all text-foreground hover:bg-secondary hover:text-primary">Home</a>
+        <a href="about" class="px-4 py-3 rounded-md text-sm font-medium transition-all text-foreground hover:bg-secondary hover:text-primary">About</a>
+        <a href="services" class="px-4 py-3 rounded-md text-sm font-medium transition-all bg-primary text-primary-foreground">Services</a>
+        <a href="projects" class="px-4 py-3 rounded-md text-sm font-medium transition-all text-foreground hover:bg-secondary hover:text-primary">Projects</a>
+        <a href="quality-safety" class="px-4 py-3 rounded-md text-sm font-medium transition-all text-foreground hover:bg-secondary hover:text-primary">Quality &amp; Safety</a>
+        <a href="careers" class="px-4 py-3 rounded-md text-sm font-medium transition-all text-foreground hover:bg-secondary hover:text-primary">Careers</a>
+        <a href="contact" class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground hover:bg-accent-hover px-4 py-2 rounded-md text-sm font-medium transition-all duration-300">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="min-h-screen pt-20">
+  <!-- HERO -->
+  <section class="relative py-32 bg-cover bg-center" style="background-image:url('images/fabrication.jpg')">
+    <div class="absolute inset-0 bg-gradient-overlay"></div>
+    <div class="relative z-10 container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-5xl md:text-6xl font-bold text-primary-foreground mb-6 animate-fade-in-up">Our Services</h1>
+        <p class="text-xl text-primary-foreground/90 leading-relaxed animate-fade-in-up" style="animation-delay:0.2s">Comprehensive oil &amp; gas construction and technical services tailored to your needs</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES LIST -->
+  <section class="py-20 bg-background">
+    <div class="container mx-auto px-4">
+      <div class="space-y-16">
+
+        <!-- 1: EPC Works -->
+        <div class="animate-fade-in rounded-xl p-8 md:p-12">
+          <div class="grid md:grid-cols-2 gap-8 items-start">
+            <div>
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary-foreground"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                </div>
+                <h2 class="text-3xl font-bold">EPC Works</h2>
+              </div>
+              <p class="text-lg text-muted-foreground leading-relaxed mb-6">Comprehensive engineering, procurement, and construction solutions for oil &amp; gas facilities, delivered safely and on time.</p>
+              <div class="mb-6">
+                <h3 class="text-xl font-bold mb-4">Capabilities</h3>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Steel structure fabrication and erection</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Piperack and platform installation</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Equipment foundation and support structures</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Heavy lift and rigging services</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Modular construction and assembly</span></li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="bg-card rounded-lg border border-border shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-4">Key Strengths</h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">1</span></div><span class="text-foreground">Safety-first execution across all EPC activities</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">2</span></div><span class="text-foreground">Expert welding and fabrication team</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">3</span></div><span class="text-foreground">State-of-the-art fabrication facility</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">4</span></div><span class="text-foreground">Quality assurance at every stage</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">5</span></div><span class="text-foreground">On-time completion of all projects</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2: Piping, Skids, Tanks & Spools -->
+        <div class="animate-fade-in bg-secondary/30 rounded-xl p-8 md:p-12">
+          <div class="grid md:grid-cols-2 gap-8 items-start">
+            <div>
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary-foreground"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h2 class="text-3xl font-bold">Piping, Skids, Tanks &amp; Spools</h2>
+              </div>
+              <p class="text-lg text-muted-foreground leading-relaxed mb-6">Complete piping solutions including design, fabrication, and installation.</p>
+              <div class="mb-6">
+                <h3 class="text-xl font-bold mb-4">Capabilities</h3>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Process and utility piping systems</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Skid-mounted equipment packages</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Storage tank fabrication and installation</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Spool fabrication and installation</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Pipe stress analysis and support design</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Third-party certified welders</span></li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="bg-card rounded-lg border border-border shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-4">Key Strengths</h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">1</span></div><span class="text-foreground">Third-party certified welders</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">2</span></div><span class="text-foreground">Advanced pipe fabrication technology</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">3</span></div><span class="text-foreground">ISO-certified quality systems</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">4</span></div><span class="text-foreground">Experienced piping engineers</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">5</span></div><span class="text-foreground">On-time completion of all projects</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3: Maintenance, Turnaround & Shutdown Works -->
+        <div class="animate-fade-in rounded-xl p-8 md:p-12">
+          <div class="grid md:grid-cols-2 gap-8 items-start">
+            <div>
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary-foreground"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <h2 class="text-3xl font-bold">Maintenance, Turnaround &amp; Shutdown Works</h2>
+              </div>
+              <p class="text-lg text-muted-foreground leading-relaxed mb-6">Specialized services for planned and emergency maintenance operations.</p>
+              <div class="mb-6">
+                <h3 class="text-xl font-bold mb-4">Capabilities</h3>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Plant turnaround management</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Shutdown planning and execution</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Preventive and corrective maintenance</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Equipment overhaul and refurbishment</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Emergency repair services</span></li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="bg-card rounded-lg border border-border shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-4">Key Strengths</h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">1</span></div><span class="text-foreground">Safety-led shutdown and turnaround execution</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">2</span></div><span class="text-foreground">Minimized downtime</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">3</span></div><span class="text-foreground">24/7 emergency response</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">4</span></div><span class="text-foreground">Skilled maintenance crews</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">5</span></div><span class="text-foreground">On-time completion of all projects</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4: Electrical & Instrumentation -->
+        <div class="animate-fade-in bg-secondary/30 rounded-xl p-8 md:p-12">
+          <div class="grid md:grid-cols-2 gap-8 items-start">
+            <div>
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary-foreground"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <h2 class="text-3xl font-bold">Electrical &amp; Instrumentation</h2>
+              </div>
+              <p class="text-lg text-muted-foreground leading-relaxed mb-6">Complete E&amp;I solutions for industrial facilities and process plants.</p>
+              <div class="mb-6">
+                <h3 class="text-xl font-bold mb-4">Capabilities</h3>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Electrical installation and commissioning</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Instrumentation and control systems</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Power distribution systems</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Motor control centers and switchgear</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Cable tray and conduit installation</span></li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="bg-card rounded-lg border border-border shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-4">Key Strengths</h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">1</span></div><span class="text-foreground">Certified electrical engineers</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">2</span></div><span class="text-foreground">Advanced testing equipment</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">3</span></div><span class="text-foreground">Compliance with international safety standards</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">4</span></div><span class="text-foreground">Integrated E&amp;I solutions</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">5</span></div><span class="text-foreground">On-time completion of all projects</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5: Industrial Works -->
+        <div class="animate-fade-in rounded-xl p-8 md:p-12">
+          <div class="grid md:grid-cols-2 gap-8 items-start">
+            <div>
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary-foreground"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2"/><path d="M14 2v18"/><path d="M6 6v14"/><path d="M2 9 7.5 5 14 9"/><path d="M2 12.5 7.5 9 14 13"/><path d="M2 16 7.5 12.5 14 17"/><path d="M18 6h.01"/><path d="M18 10h.01"/><path d="M18 14h.01"/></svg>
+                </div>
+                <h2 class="text-3xl font-bold">Industrial Works</h2>
+              </div>
+              <p class="text-lg text-muted-foreground leading-relaxed mb-6">Comprehensive industrial construction and installation services.</p>
+              <div class="mb-6">
+                <h3 class="text-xl font-bold mb-4">Capabilities</h3>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Industrial plant construction</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Equipment installation and commissioning</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Civil and mechanical works</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Insulation and painting services</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Fireproofing and coating application</span></li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="bg-card rounded-lg border border-border shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-4">Key Strengths</h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">1</span></div><span class="text-foreground">Safety-focused operations</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">2</span></div><span class="text-foreground">Multi-discipline capabilities</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">3</span></div><span class="text-foreground">Experienced workforce</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">4</span></div><span class="text-foreground">Quality workmanship</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">5</span></div><span class="text-foreground">On-time completion of all projects</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6: Project Execution & EPC Support -->
+        <div class="animate-fade-in bg-secondary/30 rounded-xl p-8 md:p-12">
+          <div class="grid md:grid-cols-2 gap-8 items-start">
+            <div>
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary-foreground"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1z"/><path d="M10 10V8"/><path d="M14 10V8"/><path d="M18 10V8"/><path d="M6 10V8"/><path d="M4 15v-3a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v3"/></svg>
+                </div>
+                <h2 class="text-3xl font-bold">Project Execution &amp; EPC Support</h2>
+              </div>
+              <p class="text-lg text-muted-foreground leading-relaxed mb-6">End-to-end project management and engineering support services.</p>
+              <div class="mb-6">
+                <h3 class="text-xl font-bold mb-4">Capabilities</h3>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">EPC project management</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Engineering design and detailing</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Procurement support</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Construction management</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span><span class="text-muted-foreground">Commissioning and startup assistance</span></li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="bg-card rounded-lg border border-border shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-4">Key Strengths</h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">1</span></div><span class="text-foreground">Proven safe project delivery track record</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">2</span></div><span class="text-foreground">Integrated project teams</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">3</span></div><span class="text-foreground">Risk management expertise</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">4</span></div><span class="text-foreground">Client-focused approach</span></li>
+                    <li class="flex items-start gap-3"><div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-xs text-accent-foreground font-bold">5</span></div><span class="text-foreground">On-time completion of all projects</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-primary text-primary-foreground">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold mb-6">Need a Custom Solution?</h2>
+      <p class="text-xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto">We specialize in tailored solutions for unique project requirements. Contact us to discuss your specific needs.</p>
+      <a href="contact" class="inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground hover:bg-accent-hover px-10 py-4 rounded-md text-lg font-medium transition-all duration-300 shadow-lg hover:shadow-xl">Get In Touch</a>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-primary text-primary-foreground">
+  <div class="container mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center space-x-3 mb-4">
+          <img src="images/logo.png" alt="Valvula Energy Technical Services" class="w-10 h-10" onerror="this.style.display='none'" />
+          <div class="leading-tight"><div class="font-bold text-lg leading-none">Valvula Energy</div><div class="text-xs text-primary-foreground/80 mt-0.5">Technical Services</div></div>
+        </div>
+        <p class="text-sm text-primary-foreground/80 leading-relaxed">Leading provider of oil &amp; gas construction, technical services, and infrastructure solutions.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="/" class="text-sm text-primary-foreground/80 hover:text-accent transition-colors">Home</a></li>
+          <li><a href="about" class="text-sm text-primary-foreground/80 hover:text-accent transition-colors">About</a></li>
+          <li><a href="services" class="text-sm text-primary-foreground/80 hover:text-accent transition-colors">Services</a></li>
+          <li><a href="projects" class="text-sm text-primary-foreground/80 hover:text-accent transition-colors">Projects</a></li>
+          <li><a href="quality-safety" class="text-sm text-primary-foreground/80 hover:text-accent transition-colors">Quality &amp; Safety</a></li>
+          <li><a href="careers" class="text-sm text-primary-foreground/80 hover:text-accent transition-colors">Careers</a></li>
+          <li><a href="contact" class="text-sm text-primary-foreground/80 hover:text-accent transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-4">Certifications</h3>
+        <ul class="space-y-2">
+          <li class="text-sm text-primary-foreground/80">✓ ISO 9001:2015</li>
+          <li class="text-sm text-primary-foreground/80">✓ ISO 14001:2015</li>
+          <li class="text-sm text-primary-foreground/80">✓ ISO 45001:2018</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-4">Contact Us</h3>
+        <div class="space-y-3">
+          <div class="flex items-start gap-2 text-sm text-primary-foreground/80">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 mt-1 flex-shrink-0"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Office-04-160, 1st Floor, GBH Business Center, Saeed Suhail Saeed Building, Ras Al Khor Industrial Second, Dubai, UAE. PO Box: 45195</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-primary-foreground/80">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 flex-shrink-0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.9 13.5 19.79 19.79 0 0 1 1.82 4.9 2 2 0 0 1 3.8 2.72h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.2a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div><div>+971-42688750</div><div>+971-508290466</div></div>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-primary-foreground/80">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 flex-shrink-0"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>suresh.kumar@valvulaenergy.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-primary-foreground/20 mt-8 pt-8 text-center">
+      <p class="text-sm text-primary-foreground/70">© <script>document.write(new Date().getFullYear())</script> Valvula Energy Technical Services. All rights reserved.</p>
+      <p class="text-xs text-primary-foreground/60 mt-2">Developed by <a href="https://amrishofcl.lovable.app/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors underline">Amrish</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
